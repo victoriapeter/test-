@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="projet_form_odepo" model="ir.ui.view">
+        <field name="name">project.task.form</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2" />
+        <field name="arch" type="xml">
+            <xpath expr="//group//group//field[@name='user_ids']" position="after">
+                <field name="employe_id" widget="many2many_tags"/>
+                 <field name="commande" /> 
+                 <!-- <field name="ref_client"/> -->
+                <field name="date_livraison" readonly='1' force_save='1' decoration-info="1"/>
+            </xpath>
+             <xpath expr="//sheet//notebook//page[@name='sub_tasks_page']//field[@name='user_ids']" position="after">
+                <field name="employe_id" widget="many2many_tags"/>
+             </xpath>
+        </field>
+    </record>
+
+    <record id="projet_tree_odepo" model="ir.ui.view">
+        <field name="name">project.task.tree</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2" />
+        <field name="arch" type="xml">
+            <field name='user_ids' position="after">
+                <field name="employe_id" />
+            </field>
+        </field>
+    </record>
+
+    <record id="project_task_search" model="ir.ui.view">
+        <field name="name">project.task.search</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <search>
+                <filter name="date_livraison" domain="[('date_livraison', '!=', False)]" />
+            </search>
+        </field>
+    </record>
+     
+</odoo>
